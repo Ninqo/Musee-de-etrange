@@ -1,9 +1,9 @@
 import {createBrowserRouter, Route, createRoutesFromElements} from "react-router-dom";
 
-import Accueil from "./Pages/Accueil";
+import Accueil from "../Pages/Accueil.jsx";
 
 
-import App from "./App";
+import App from "../App";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
