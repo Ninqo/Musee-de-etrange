@@ -182,44 +182,6 @@ app.post('/api/boosters/open', async (req, res, next) => {
   }
 });
 
-app.post('/api/quiz/submit', async (req, res, next) => {
-  try {
-    const validation = validatePseudo(req.body?.pseudo);
-    if (!validation.valid) {
-      return res.status(400).json({ error: validation.error });
-    }
-
-    const { quizId, answers, expectedAnswers } = req.body || {};
-    if (typeof quizId !== 'string' || !QUIZ_ID_REGEX.test(quizId)) {
-      return res.status(400).json({ error: 'Identifiant de quiz invalide.' });
-    }
-
-    await connectDatabase();
-    const player = await Player.findOne({ pseudo: validation.value });
-    if (!player) {
-      return res.status(404).json({ error: 'Joueur introuvable.' });
-    }
-
-    if (player.completedQuizzes.includes(quizId)) {
-      return res.status(400).json({ error: 'Ce quiz a déjà été validé par ce joueur.' });
-    }
-
-    const { score, total, reward } = calculateQuizReward(answers, expectedAnswers);
-    player.credits += reward;
-    player.completedQuizzes.push(quizId);
-    await player.save();
-
-    return res.json({
-      score,
-      total,
-      reward,
-      credits: player.credits,
-    });
-  } catch (error) {
-    return next(error);
-  }
-});
-
 app.use((err, _req, res, _next) => {
   const status = err.status || 500;
   res.status(status).json({
