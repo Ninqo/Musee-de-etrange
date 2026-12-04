@@ -117,14 +117,19 @@
     mask-composite: intersect;
 }
 
-.accueil .accueil-photo figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.2rem 1rem;
-    margin-top: 0.65rem;
+.accueil .accueil-credits {
+    margin-top: 2rem;
     color: var(--accueil-caption);
-    font-size: 0.8125rem;
+    font-size: 0.95rem;
+}
+
+.accueil .accueil-credits summary {
+    cursor: pointer;
+    width: fit-content;
+}
+
+.accueil .accueil-credits li > span:first-child {
+    display: block;
 }
 
 .accueil .accueil-sommaire {
