@@ -68,13 +68,13 @@ describe('Composant PinguRopeGuide', () => {
     fireEvent.scroll(window, { target: { scrollY: 300 } });
 
     const pinguButton = screen.getByRole('button', { name: /Tux le pingouin Linux/i });
-    expect(pinguButton).toHaveAttribute('aria-expanded', 'false');
+    expect(pinguButton.getAttribute('aria-expanded')).toBe('false');
 
     fireEvent.click(pinguButton);
-    expect(pinguButton).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('status')).toHaveTextContent(/Bienvenue/i);
+    expect(pinguButton.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('status').textContent).toMatch(/Bienvenue/i);
 
     fireEvent.click(pinguButton);
-    expect(pinguButton).toHaveAttribute('aria-expanded', 'false');
+    expect(pinguButton.getAttribute('aria-expanded')).toBe('false');
   });
 });
