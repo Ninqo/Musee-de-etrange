@@ -1,0 +1,70 @@
+.accueil .accueil-chronologie {
+    border-top: 1px solid #fffaf154;
+}
+
+.accueil .card-accueil {
+    --accueil-colonne-date: clamp(3.2rem, 8vw, 6.75rem);
+    --accueil-espacement-date: 0.9rem;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-block: clamp(1.15rem, 2.5vw, 1.6rem);
+    border-bottom: 1px solid #fffaf154;
+}
+
+.accueil .card-accueil-titre {
+    display: grid;
+    grid-template-columns: var(--accueil-colonne-date) minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--accueil-espacement-date);
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    font-weight: 650;
+}
+
+.accueil .card-accueil-date {
+    font-family: var(--accueil-serif);
+    font-size: clamp(1.35rem, 3vw, 2.15rem);
+    font-weight: 400;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.accueil .card-accueil-contenu {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.accueil .card-accueil-fiction {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #ffe2af;
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.accueil .card-accueil-description {
+    max-width: 60ch;
+    margin: 0;
+}
+
+.accueil .card-accueil-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 700px) {
+    .accueil .card-accueil {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+    }
+
+    .accueil .card-accueil-contenu {
+        padding-left: calc(var(--accueil-colonne-date) + var(--accueil-espacement-date));
+    }
+}
