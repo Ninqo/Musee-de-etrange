@@ -1,0 +1,162 @@
+.porte-cyber {
+    --cyber-ivoire: #fffaf1;
+    --cyber-texte-secondaire: #e0eaf4;
+    --cyber-encre: #102b46;
+    --cyber-bordure: #fffaf15c;
+
+    padding: clamp(2.5rem, 7vw, 5.5rem) var(--site-marge, 1.25rem);
+    color: var(--cyber-ivoire);
+    background-color: #1b305b;
+    background-image:
+        url("/musee/grain.png"),
+        linear-gradient(var(--site-bleu-entree, #2c689f), #326f83 20%, #22487a 62%, #1b305b);
+    font-family: system-ui, sans-serif;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.porte-cyber .porte-cyber-entree {
+    max-width: 39rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.porte-cyber h1,
+.porte-cyber h2 {
+    color: inherit;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+}
+
+.porte-cyber h1 {
+    margin: 0.3rem 0 0.85rem;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+}
+
+.porte-cyber h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 3vw, 2rem);
+}
+
+.porte-cyber .porte-cyber-sur-titre {
+    font-size: 0.875rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+}
+
+.porte-cyber .porte-cyber-consigne {
+    margin-bottom: 0.9rem;
+}
+
+.porte-cyber .porte-cyber-dossiers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.porte-cyber .porte-cyber-dossier {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem;
+    border: 1px solid var(--cyber-bordure);
+    border-radius: 0.25rem;
+    background: #102b464d;
+}
+
+.porte-cyber blockquote {
+    margin: 0.85rem 0;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid #9ed1e6;
+    color: var(--cyber-texte-secondaire);
+}
+
+.porte-cyber .porte-cyber-fichier {
+    align-self: flex-start;
+    margin-top: 0.75rem;
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.porte-cyber label {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-weight: 650;
+}
+
+.porte-cyber input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #9ab5d0;
+    border-radius: 0.2rem;
+    color: var(--cyber-ivoire);
+    background: var(--cyber-encre);
+    font: inherit;
+}
+
+.porte-cyber input[aria-invalid="true"] {
+    border-color: #ffc9b4;
+}
+
+.porte-cyber input:focus-visible,
+.porte-cyber button:focus-visible,
+.porte-cyber .porte-cyber-fichier:focus-visible {
+    outline: 2px solid #a4d5f3;
+    outline-offset: 3px;
+}
+
+.porte-cyber .porte-cyber-resultat {
+    min-height: 1.4em;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.porte-cyber .porte-cyber-resultat[data-valide="true"] {
+    color: #b7f4df;
+}
+
+.porte-cyber .porte-cyber-resultat[data-valide="false"],
+.porte-cyber .porte-cyber-erreur {
+    color: #ffc9b4;
+}
+
+.porte-cyber .porte-cyber-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1.25rem;
+}
+
+.porte-cyber button {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--cyber-ivoire);
+    border-radius: 0.2rem;
+    color: var(--cyber-encre);
+    background: var(--cyber-ivoire);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.porte-cyber button:enabled:hover {
+    background: var(--cyber-texte-secondaire);
+}
+
+.porte-cyber button:disabled {
+    opacity: 0.75;
+    cursor: default;
+}
+
+.porte-cyber .porte-cyber-erreur {
+    margin-top: 0.75rem;
+}
+
+@media (max-width: 760px) {
+    .porte-cyber .porte-cyber-dossiers {
+        grid-template-columns: 1fr;
+    }
+}
