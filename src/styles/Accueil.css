@@ -1,0 +1,293 @@
+.accueil {
+    --accueil-bleu-internet: #2a6199;
+    --accueil-encre: #102b46;
+    --accueil-papier: #fffaf1;
+    --accueil-caption: #e0eaf4;
+    --accueil-marge: var(--site-marge, clamp(1.25rem, 5vw, 4rem));
+    --accueil-serif: Georgia, "Times New Roman", serif;
+    --accueil-grain: url("/musee/grain.png");
+
+    color: var(--accueil-papier);
+    background-color: #1b305b;
+    font-family: system-ui, sans-serif;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.accueil a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+}
+
+.accueil a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.accueil .accueil-entree {
+    background-image:
+        var(--accueil-grain),
+        radial-gradient(ellipse 76% 51% at 69% 49%, #5193a580, transparent),
+        linear-gradient(
+            var(--site-bleu-entree, #2c689f),
+            #326f83 14%,
+            #225166 62%,
+            #225166 80%,
+            var(--accueil-bleu-internet)
+        );
+}
+
+.accueil .accueil-periode {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    font-variant-numeric: tabular-nums;
+}
+
+.accueil .accueil-ouverture {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.25rem, 3.5vw, 3rem);
+    align-items: center;
+    padding: clamp(2.5rem, 6vw, 5.5rem) var(--accueil-marge);
+}
+
+.accueil h1,
+.accueil h2 {
+    margin: 0;
+    color: inherit;
+    font-family: var(--accueil-serif);
+    font-weight: 400;
+    text-wrap: balance;
+}
+
+.accueil h1 {
+    margin-block: 0.55rem 1.2rem;
+    font-size: clamp(2.85rem, 6.7vw, 5.65rem);
+    line-height: 0.93;
+    letter-spacing: -0.07em;
+}
+
+.accueil .accueil-chapeau {
+    max-width: 31ch;
+    margin: 0;
+    font-size: 1.0625rem;
+}
+
+.accueil .accueil-visite {
+    display: inline-block;
+    margin-top: 1.6rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--accueil-papier);
+    border-radius: 2px;
+    color: var(--accueil-encre);
+    background: var(--accueil-papier);
+    font-weight: 650;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.accueil .accueil-visite:hover {
+    background: var(--accueil-caption);
+}
+
+.accueil .accueil-visite:focus-visible {
+    outline-color: var(--accueil-papier);
+}
+
+.accueil .accueil-photo {
+    min-width: 0;
+    margin: 0;
+}
+
+.accueil .accueil-photo img {
+    --accueil-fondu-photo: clamp(5px, 0.9vw, 12px);
+
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #1b305b;
+    object-fit: cover;
+    opacity: 0.94;
+    mask-image:
+        linear-gradient(to right, transparent, #000 var(--accueil-fondu-photo), #000 calc(100% - var(--accueil-fondu-photo)), transparent),
+        linear-gradient(to bottom, transparent, #000 var(--accueil-fondu-photo), #000 calc(100% - var(--accueil-fondu-photo)), transparent);
+    mask-composite: intersect;
+}
+
+.accueil .accueil-photo figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 1rem;
+    margin-top: 0.65rem;
+    color: var(--accueil-caption);
+    font-size: 0.8125rem;
+}
+
+.accueil .accueil-sommaire {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: var(--accueil-marge);
+    border-top: 1px solid #fffaf140;
+}
+
+.accueil .accueil-sommaire a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.9rem clamp(0.55rem, 2vw, 1.35rem);
+    border-inline-start: 1px solid #fffaf140;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.accueil .accueil-sommaire a:last-child {
+    border-inline-end: 1px solid #fffaf140;
+}
+
+.accueil .accueil-sommaire a:hover {
+    background-color: #102b4638;
+    text-decoration: underline;
+}
+
+.accueil .accueil-sommaire a:focus-visible {
+    outline-offset: -4px;
+}
+
+.accueil .accueil-sommaire-periode {
+    font-size: 0.875rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.accueil .accueil-section {
+    padding: clamp(3rem, 8vw, 6rem) var(--accueil-marge);
+    background-image: var(--accueil-grain), linear-gradient(var(--accueil-debut), var(--accueil-fin));
+}
+
+.accueil .accueil-section-internet {
+    --accueil-debut: var(--accueil-bleu-internet);
+    --accueil-fin: #25558a;
+}
+
+.accueil .accueil-section-ia {
+    --accueil-debut: #25558a;
+    --accueil-fin: #22487a;
+}
+
+.accueil .accueil-section-quantique {
+    --accueil-debut: #22487a;
+    --accueil-fin: #1b305b;
+}
+
+.accueil .accueil-chapitre {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(1.25rem, 4vw, 3.5rem);
+    margin-bottom: clamp(1.7rem, 4vw, 3.5rem);
+}
+
+.accueil .accueil-chapitre-titre {
+    padding-top: 1rem;
+    border-top: 1px solid #fffaf180;
+}
+
+.accueil h2 {
+    margin-top: 0.55rem;
+    font-size: clamp(2.35rem, 5.25vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    text-wrap: wrap;
+}
+
+.accueil .accueil-photo-chapitre img {
+    aspect-ratio: 1.65;
+}
+
+.accueil .accueil-section-quantique .accueil-photo-chapitre img {
+    aspect-ratio: 1.38;
+    object-position: center 45%;
+}
+
+.accueil .accueil-fiction {
+    margin: 1rem 0 0;
+    color: #ffe2af;
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.accueil .accueil-retour {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+    .accueil .accueil-ouverture,
+    .accueil .accueil-chapitre {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .accueil h1 {
+        font-size: clamp(2.75rem, 10.5vw, 4.4rem);
+    }
+
+    .accueil .accueil-sommaire a {
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    .accueil .accueil-sommaire {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .accueil .accueil-sommaire a,
+    .accueil .accueil-sommaire a:last-child {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0.4rem;
+        padding-inline: 0;
+        border-inline: 0;
+    }
+
+    .accueil .accueil-sommaire a + a {
+        border-top: 1px solid #fffaf140;
+    }
+
+    .accueil .accueil-sommaire-periode {
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 75%) {
+        .accueil .accueil-chapitre-titre,
+        .accueil .accueil-photo-chapitre {
+            animation: accueil-apparition linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 75%;
+        }
+
+        .accueil .accueil-photo-chapitre:focus-within {
+            animation: none;
+        }
+
+        @keyframes accueil-apparition {
+            from {
+                opacity: 0.78;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+}
