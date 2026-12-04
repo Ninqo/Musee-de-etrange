@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import 'dotenv/config';
+import crypto from 'crypto';
 
 import Card from './_lib/models/Card.js';
 import Player from './_lib/models/Player.js';
@@ -181,39 +182,62 @@ app.post('/api/boosters/open', async (req, res, next) => {
 });
 
 app.post('/api/porte-cyber/verifier', async (req, res) => {
-    const { code } = req.body;
-    const expectedCode = process.env.SECRECT_FLAG;
-
-    if (!code || typeof code !== "string") {
-        return res.status(400).json({
-            success: false,
-            message: "Veuillez entrer un code"
-        });
-    }
-
-    // Eviter les failles temporelles
-    const inputBuffer = Buffer.from(code.trim());
-    const expectedBuffer = Buffer.from(expectedCode);
-
-    const isMatch = inputBuffer.length === expectedBuffer.length && crypto.timingSageEqual(inputBuffer, expectedBuffer);
-
-    if (isMatch) {
-        return res.status(200).json({
-            success: true,
-            message: "Code validé ! Accès autorisé."
-        });
-    }
-
-    return res.status(401).json({
-        success: false,
-        message: "Code incorrect."
-    });
+    
 });
 
 app.use((err, _req, res, _next) => {
   const status = err.status || 500;
   res.status(status).json({
     error: status === 500 ? 'Erreur interne du serveur.' : err.message,
+  });
+});
+
+function safeCompare(input, expected) {
+  if (!input || typeof input !== 'string' || !expected) return false;
+  
+  const cleanInput = Buffer.from(input.trim().toUpperCase());
+  const cleanExpected = Buffer.from(expected.trim().toUpperCase());
+
+  if (cleanInput.length !== cleanExpected.length) return false;
+  return crypto.timingSafeEqual(cleanInput, cleanExpected);
+}
+
+app.post('/api/porte-cyber/verifier', (req, res) => {
+  const { codes } = req.body;
+
+  if (!Array.isArray(codes) || codes.length !== 3) {
+    return res.status(400).json({
+      success: false,
+      message: 'Veuillez fournir exactement 3 mots de passe.'
+    });
+  }
+
+  const validCodes = [
+    process.env.CODE_ENIGME_1,
+    process.env.CODE_ENIGME_2,
+    process.env.CODE_ENIGME_3
+  ];
+
+  const results = validCodes.map((expectedCode) => {
+    return codes.some((userCode) => safeCompare(userCode, expectedCode));
+  });
+
+  const allValid = results.every((isValid) => isValid === true);
+
+  if (allValid) {
+    return res.status(200).json({
+      success: true,
+      message: 'Félicitations ! Les 3 codes sont valides. Accès débloqué !',
+      details: results
+    });
+  }
+
+  const foundCount = results.filter(Boolean).length;
+
+  return res.status(401).json({
+    success: false,
+    message: `${foundCount} code(s) valide(s) sur 3.`,
+    details: results
   });
 });
 
