@@ -3,15 +3,9 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
   plugins: [react()],
   server: {
-    proxy: {
-      '/api': 'http://localhost:3001',
-    },
+    proxy: { '/api': 'http://localhost:3001' },
   },
   test: {
     environment: 'jsdom',
@@ -19,5 +13,5 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
     },
-  }
-})
+  },
+});
