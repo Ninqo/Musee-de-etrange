@@ -29,8 +29,6 @@ const apiLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 
-const QUIZ_ID_REGEX = /^[a-zA-Z0-9_-]{1,50}$/;
-
 async function connectDatabase() {
   if (mongoose.connection.readyState === 1) {
     return;
