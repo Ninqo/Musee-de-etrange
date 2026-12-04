@@ -44,7 +44,9 @@ const hashCyberKey = (key) => createHash('sha256').update(key).digest();
 
 app.post('/api/porte-cyber/verifier', cyberLimiter, (req, res) => {
   res.set('Cache-Control', 'no-store');
-  const keys = req.body?.keys;
+  console.log('content-type:', req.headers['content-type'], 'body:', req.body);
+  const keys = req.body?.keys ?? req.body?.codes;
+  console.log(keys);
   if (!Array.isArray(keys) || keys.length !== cyberKeyNames.length ||
     keys.some((key) => typeof key !== 'string' || key.length > 128)) {
     return res.status(400).json({ error: 'Le format des clés est invalide.' });

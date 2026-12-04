@@ -1,4 +1,4 @@
-import CardAccueil from "../Components/CardAccueil.jsx";
+import CardAccueil from "../components/CardAccueil.jsx";
 import "../styles/Accueil.css";
 
 const revolutions = [
