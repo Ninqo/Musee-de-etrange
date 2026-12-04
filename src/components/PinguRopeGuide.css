@@ -1,0 +1,146 @@
+.pingu-guide-container {
+  position: fixed;
+  top: 0;
+  right: 18px;
+  height: 100vh;
+  width: 96px;
+  pointer-events: none;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+}
+
+.pingu-anchor {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 11px;
+  background: #475569;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  z-index: 3;
+}
+
+.pingu-rope-guide-line {
+  position: absolute;
+  top: 10px;
+  width: 4px;
+  height: calc(100vh - 20px);
+  background: rgba(234, 179, 8, 0.14);
+  border-radius: 999px;
+  z-index: 1;
+}
+
+.pingu-rope-active {
+  position: absolute;
+  top: 8px;
+  width: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #eab308,
+    #eab308 6px,
+    #92400e 6px,
+    #92400e 12px
+  );
+  border-radius: 999px;
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
+  z-index: 2;
+}
+
+.pingu-climber-stack {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 108px;
+  margin-left: -48px;
+  pointer-events: none;
+}
+
+.pingu-body-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+}
+
+.pingu-hands-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.pingu-button {
+  width: 96px;
+  height: 108px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  display: block;
+}
+
+.pingu-button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.pingu-bubble {
+  position: absolute;
+  right: 98px;
+  top: 10px;
+  width: 225px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  z-index: 4;
+}
+
+.pingu-bubble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+}
+
+.pingu-top-btn {
+  margin-top: 8px;
+  width: 100%;
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pingu-top-btn:hover {
+  background: #0369a1;
+}
+
+@media (max-width: 640px) {
+  .pingu-guide-container {
+    right: 6px;
+    width: 78px;
+  }
+
+  .pingu-bubble {
+    right: 82px;
+    width: 185px;
+  }
+}

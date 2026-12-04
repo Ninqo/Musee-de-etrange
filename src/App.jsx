@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
+import PinguRopeGuide from "./components/PinguRopeGuide.jsx";
 import "./styles/App.css";
 
 const pages = [
@@ -11,6 +12,7 @@ const pages = [
 export default function App() {
     return (
         <div className="site-layout">
+          <PinguRopeGuide />
             <header className="site-header">
                 <Link className="site-brand" to="/">
                     <span>Musée des révolutions</span>
