@@ -178,15 +178,6 @@ export default function Accueil() {
                             height="964"
                             fetchPriority="high"
                         />
-                        <figcaption>
-                            <span>Kimbell Art Museum, Fort Worth</span>
-                            <span>
-                                <a href="https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_interior.jpg">Jmabel</a>
-                                {" · "}
-                                <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-                                {" · Image redimensionnée"}
-                            </span>
-                        </figcaption>
                     </figure>
                 </div>
 
@@ -226,15 +217,6 @@ export default function Accueil() {
                                 loading="lazy"
                                 decoding="async"
                             />
-                            <figcaption>
-                                <span>{ere.legende}</span>
-                                <span>
-                                    <a href={`https://commons.wikimedia.org/wiki/File:${ere.source}`}>{ere.auteur}</a>
-                                    {" · "}
-                                    <a href={ere.lienLicence}>{ere.licence}</a>
-                                    {" · Image redimensionnée et recadrée à l’écran"}
-                                </span>
-                            </figcaption>
                         </figure>
                     </header>
 
@@ -254,7 +236,34 @@ export default function Accueil() {
                     </div>
 
                     {ere.id === "quantique" && (
-                        <a className="accueil-retour" href="#entree-musee">Revenir à l’entrée du musée</a>
+                        <>
+                            <details className="accueil-credits">
+                                <summary>Crédits photographiques</summary>
+                                <ul>
+                                    <li>
+                                        <span>Kimbell Art Museum, Fort Worth</span>
+                                        <span>
+                                            <a href="https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_interior.jpg">Jmabel</a>
+                                            {" · "}
+                                            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+                                            {" · Image redimensionnée"}
+                                        </span>
+                                    </li>
+                                    {eres.map(ere => (
+                                        <li key={ere.id}>
+                                            <span>{ere.legende}</span>
+                                            <span>
+                                                <a href={`https://commons.wikimedia.org/wiki/File:${ere.source}`}>{ere.auteur}</a>
+                                                {" · "}
+                                                <a href={ere.lienLicence}>{ere.licence}</a>
+                                                {" · Image redimensionnée et recadrée à l’écran"}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </details>
+                            <a className="accueil-retour" href="#entree-musee">Revenir à l’entrée du musée</a>
+                        </>
                     )}
                 </section>
             ))}

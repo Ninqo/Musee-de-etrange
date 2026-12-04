@@ -46,7 +46,7 @@ export default function PorteCyber() {
             const reponse = await fetch("/api/porte-cyber/verifier", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ keys: cles }),
+                body: JSON.stringify({ codes: cles }),
             });
 
             if (!reponse.ok) {
