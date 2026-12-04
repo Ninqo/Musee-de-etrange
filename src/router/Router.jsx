@@ -16,6 +16,7 @@ const router = createBrowserRouter(
       <Route path="pitch" element={<Pitch />} />
       <Route path="porte-cyber" element={<PorteCyber />} />
       <Route path="musee-horreur" element={<MuseeHorreur />} />
+      <Route path="MuseeHorreur" element={<MuseeHorreur />} />
     </Route>
   )
 );

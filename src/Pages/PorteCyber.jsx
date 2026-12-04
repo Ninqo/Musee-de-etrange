@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/PorteCyber.css";
 
 const imageEnigme = `${import.meta.env.BASE_URL}public/musee/cyber.jpg`;
@@ -25,11 +26,13 @@ const dossiers = [
 ];
 
 export default function PorteCyber() {
+    const navigate = useNavigate();
     const [cles, setCles] = useState(["", "", ""]);
     const [resultats, setResultats] = useState([null, null, null]);
     const [verification, setVerification] = useState(false);
     const [erreur, setErreur] = useState("");
     const nombreValides = resultats.filter((resultat) => resultat === true).length;
+    const enigmeResolue = nombreValides === dossiers.length;
 
     function modifierCle(index, valeur) {
         setCles((precedentes) => precedentes.map((cle, position) => position === index ? valeur : cle));
@@ -46,14 +49,16 @@ export default function PorteCyber() {
             const reponse = await fetch("/api/porte-cyber/verifier", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ codes: cles }),
+                body: JSON.stringify({ keys: cles }),
             });
 
             if (!reponse.ok) {
                 if (reponse.status === 429) {
                     setErreur("Trop de tentatives. Réessayez dans une minute.");
+                } else if (reponse.status === 400) {
+                    setErreur("La demande est invalide. Saisissez au moins une clé de 128 caractères maximum.");
                 } else {
-                    setErreur("La vérification est indisponible pour le moment. Réessayez plus tard.");
+                    setErreur(`La vérification est indisponible pour le moment (HTTP ${reponse.status}). Réessayez plus tard.`);
                 }
                 return;
             }
@@ -118,8 +123,13 @@ export default function PorteCyber() {
                         {verification ? "Vérification en cours…" : "Vérifier les clés"}
                     </button>
                     <p role="status">
-                        {nombreValides === dossiers.length ? "Porte ouverte. Énigme résolue !" : `${nombreValides} clé${nombreValides === 1 ? "" : "s"} sur 3`}
+                        {enigmeResolue ? "Porte ouverte. Énigme résolue !" : `${nombreValides} clé${nombreValides === 1 ? "" : "s"} sur 3`}
                     </p>
+                    {enigmeResolue ? (
+                        <button type="button" onClick={() => navigate("/MuseeHorreur")}>
+                            Entrer dans le Musée de l’horreur
+                        </button>
+                    ) : null}
                 </div>
                 {erreur && <p className="porte-cyber-erreur" role="alert">{erreur}</p>}
             </form>
