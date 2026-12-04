@@ -213,9 +213,9 @@ app.post('/api/porte-cyber/verifier', (req, res) => {
   }
 
   const validCodes = [
-    process.env.CODE_ENIGME_1,
-    process.env.CODE_ENIGME_2,
-    process.env.CODE_ENIGME_3
+    process.env.PORTE_CYBER_KEY_1,
+    process.env.PORTE_CYBER_KEY_2,
+    process.env.PORTE_CYBER_KEY_3
   ];
 
   const results = validCodes.map((expectedCode) => {
