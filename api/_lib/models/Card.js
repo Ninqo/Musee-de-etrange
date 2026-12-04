@@ -13,12 +13,6 @@ const cardSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    category: {
-      type: String,
-      required: true,
-      enum: ['Artefact', 'Créature', 'Anomalie', 'Relique'],
-      default: 'Artefact',
-    },
     rarity: {
       type: String,
       required: true,
