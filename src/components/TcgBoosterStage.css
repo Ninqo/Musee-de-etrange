@@ -1,0 +1,272 @@
+.tcg-theater {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 24px 20px;
+  margin-bottom: 28px;
+  background: radial-gradient(circle at 50% 40%, rgba(30, 58, 138, 0.35) 0%, #090d16 74%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.6);
+}
+
+.tcg-theater-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tcg-croupier-pill {
+  margin: 0 auto 18px;
+  max-width: 640px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.88);
+  border-left: 3px solid #facc15;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+
+.tcg-center-stage {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- POCHETTE BOOSTER DU MUSÉE --- */
+.tcg-pack-wrapper {
+  position: relative;
+  width: 230px;
+  user-select: none;
+  touch-action: none;
+}
+
+.tcg-pack-body {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #1e3a8a 0%, #0f172a 55%, #1e1b4b 100%);
+  border: 2px solid #facc15;
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.7),
+    0 0 26px rgba(250, 204, 21, 0.24);
+  cursor: pointer;
+}
+
+.tcg-pack-crimp {
+  height: 12px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(250, 204, 21, 0.35) 0px,
+    rgba(250, 204, 21, 0.35) 3px,
+    rgba(15, 23, 42, 0.65) 3px,
+    rgba(15, 23, 42, 0.65) 6px
+  );
+}
+
+.tcg-pack-top-cap {
+  position: relative;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(250, 204, 21, 0.65);
+  cursor: grab;
+}
+
+.tcg-pack-top-cap:active {
+  cursor: grabbing;
+}
+
+.tcg-tear-progress {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 3px;
+  background: #facc15;
+  box-shadow: 0 0 10px #facc15;
+  transition: width 0.06s linear;
+}
+
+.tcg-pack-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 0;
+  color: #fde047;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.tcg-pack-face {
+  position: relative;
+  padding: 20px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tcg-pack-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.18) 48%,
+    rgba(56, 189, 248, 0.16) 54%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+.tcg-pack-crest {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid rgba(250, 204, 21, 0.65);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(15, 23, 42, 0.9) 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
+}
+
+.tcg-pack-title {
+  margin: 14px 0 4px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fef08a;
+}
+
+.tcg-pack-sub {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.tcg-stage-footer {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.tcg-action-hint {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.tcg-stock-hint {
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.tcg-opening-burst {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(250, 204, 21, 0.55) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* --- PILE DE CARTES INTERACTIVE --- */
+.tcg-stack-viewport {
+  position: relative;
+  width: 240px;
+  height: 336px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.tcg-stack-underlay {
+  position: absolute;
+  width: 224px;
+  height: 314px;
+  border-radius: 16px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+}
+
+.tcg-stack-active-card {
+  position: relative;
+  width: 228px;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.tcg-card-back {
+  width: 228px;
+  aspect-ratio: 2.5 / 3.5;
+  min-height: 265px;
+  border-radius: 16px;
+  border: 2px solid #38bdf8;
+  background: radial-gradient(circle at 50% 45%, #1d4ed8 0%, #0f172a 78%);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(56, 189, 248, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.tcg-card-back-crest {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px dashed #7dd3fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.tcg-card-back-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bae6fd;
+}
+
+.tcg-card-back-step {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.tcg-stack-controls {
+  margin-top: 18px;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}

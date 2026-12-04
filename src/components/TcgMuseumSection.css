@@ -1,0 +1,232 @@
+.tcg-section {
+  max-width: 1020px;
+  margin: 40px auto;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+  text-align: left;
+}
+
+.tcg-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.tcg-title {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.tcg-subtitle {
+  margin: 4px 0 0 0;
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+.tcg-login-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.tcg-input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.tcg-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: #0284c7;
+  color: #ffffff;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.tcg-btn:hover:not(:disabled) {
+  background: #0369a1;
+}
+
+.tcg-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tcg-btn--gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0f172a;
+}
+
+.tcg-btn--gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+}
+
+.tcg-btn--ghost {
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+.tcg-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid #ef4444;
+  color: #fecaca;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.tcg-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tcg-stat-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.tcg-stat-label {
+  display: block;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.tcg-stat-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.tcg-pity-bar {
+  margin-top: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.tcg-pity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #facc15);
+  transition: width 0.3s ease;
+}
+
+.tcg-arena {
+  padding: 22px;
+  border-radius: 16px;
+  background: radial-gradient(circle at top, rgba(30, 58, 138, 0.35), rgba(15, 23, 42, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 28px;
+}
+
+.tcg-arena-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.tcg-pack-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.tcg-pack-foil {
+  width: 190px;
+  height: 255px;
+  border-radius: 16px;
+  border: 2px solid #facc15;
+  background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #78350f 100%);
+  color: #fef08a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+}
+
+.tcg-pack-foil:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tcg-croupier-box {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border-left: 4px solid #facc15;
+  font-size: 0.9rem;
+}
+
+.tcg-drawn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.tcg-collection-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tcg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tcg-filter-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #475569;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.tcg-filter-btn--active {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.tcg-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 16px;
+}
