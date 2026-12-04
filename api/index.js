@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import 'dotenv/config';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 import Card from './_lib/models/Card.js';
 import Player from './_lib/models/Player.js';
@@ -28,6 +29,42 @@ const apiLimiter = rateLimit({
 });
 
 app.use('/api', apiLimiter);
+
+const cyberLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 12,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Trop de tentatives. Réessayez dans une minute.' },
+});
+
+const cyberKeyNames = ['PORTE_CYBER_KEY_1', 'PORTE_CYBER_KEY_2', 'PORTE_CYBER_KEY_3'];
+const normalizeCyberKey = (key) => key.normalize('NFKC').trim().toUpperCase();
+const hashCyberKey = (key) => createHash('sha256').update(key).digest();
+
+app.post('/api/porte-cyber/verifier', cyberLimiter, (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const keys = req.body?.keys;
+  if (!Array.isArray(keys) || keys.length !== cyberKeyNames.length ||
+    keys.some((key) => typeof key !== 'string' || key.length > 128)) {
+    return res.status(400).json({ error: 'Le format des clés est invalide.' });
+  }
+
+  const attempts = keys.map(normalizeCyberKey);
+  if (!attempts.some(Boolean)) {
+    return res.status(400).json({ error: 'Saisissez au moins une clé.' });
+  }
+
+  const expected = cyberKeyNames.map((name) => normalizeCyberKey(process.env[name] ?? ''));
+  if (expected.some((key) => !key || key.length > 128)) {
+    return res.status(503).json({ error: 'La vérification est temporairement indisponible.' });
+  }
+
+  const results = attempts.map((key, index) => key
+    ? timingSafeEqual(hashCyberKey(key), hashCyberKey(expected[index]))
+    : null);
+  return res.json({ results });
+});
 
 async function connectDatabase() {
   if (mongoose.connection.readyState === 1) {

@@ -1,0 +1,63 @@
+.site-layout:has(> .site-content > .musee-horreur) {
+    --horreur-entree: #4b1924;
+    --horreur-sortie: #200d13;
+    --horreur-grain: repeating-linear-gradient(169deg, #f8d4c708 0 1px, transparent 1px 5px),
+        url("/musee/grain.png");
+    --site-texte-secondaire: #e6cdd0;
+}
+
+.site-layout:has(> .site-content > .musee-horreur) > .site-header {
+    background-color: var(--horreur-entree);
+    background-image: var(--horreur-grain), linear-gradient(#310f19, var(--horreur-entree));
+}
+
+.site-layout:has(> .site-content > .musee-horreur) > .site-footer {
+    background-color: var(--horreur-sortie);
+    background-image: var(--horreur-grain), linear-gradient(var(--horreur-sortie), #160a10);
+    border-top-color: #e6cdd026;
+}
+
+.accueil.musee-horreur {
+    --accueil-encre: #28151b;
+    --accueil-papier: #fff3e7;
+    --accueil-caption: #e6cdd0;
+    --accueil-bleu-internet: #571c26;
+    --accueil-grain: var(--horreur-grain);
+
+    background-color: var(--horreur-sortie);
+}
+
+.musee-horreur .accueil-entree {
+    background-image:
+        var(--accueil-grain),
+        radial-gradient(ellipse 66% 45% at 75% 45%, #c7494166, transparent),
+        linear-gradient(var(--horreur-entree), #732c35 42%, var(--accueil-bleu-internet));
+}
+
+.musee-horreur .accueil-section-internet {
+    --accueil-fin: #461720;
+}
+
+.musee-horreur .accueil-section-ia {
+    --accueil-debut: #461720;
+    --accueil-fin: #34121b;
+}
+
+.musee-horreur .accueil-section-quantique {
+    --accueil-debut: #34121b;
+    --accueil-fin: var(--horreur-sortie);
+}
+
+.musee-horreur .accueil-photo img {
+    background-color: var(--accueil-encre);
+    filter: grayscale(82%) sepia(58%) hue-rotate(320deg) saturate(165%) contrast(112%) brightness(86%);
+}
+
+.musee-horreur .accueil-sommaire a:hover {
+    background-color: #28151b66;
+}
+
+.musee-horreur .accueil-fiction,
+.musee-horreur .card-accueil-fiction {
+    color: #ffc1ae;
+}

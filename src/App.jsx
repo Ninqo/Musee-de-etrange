@@ -33,25 +33,33 @@ export default function App() {
             </main>
 
             <footer className="site-footer">
-                <div className="site-footer-project">
-                    <p className="site-footer-title">Musée des révolutions</p>
-                    <p>Un projet de la Nuit de l’Info 2026</p>
-                </div>
+                <details className="site-footer-legal">
+                    <summary>Mentions légales</summary>
+                    <div className="site-footer-legal-content">
+                        <p>Ce projet a été réalisé par une équipe de cinq personnes dans le cadre de la Nuit de l’Info 2026.</p>
+                        <div>
+                            <p>
+                                <strong>Hébergement par Vercel Inc.</strong><br />
+                                440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.
+                            </p>
+                            <p>
+                                <a href="https://vercel.com">Site web</a>
+                                {" · "}
+                                <a href="https://vercel.com/contact">Contact et support</a>
+                                {" · "}
+                                <a href="https://vercel.com/abuse">Signaler un abus</a>
+                            </p>
+                        </div>
+                    </div>
+                </details>
 
-                <div className="site-footer-info">
-                    <details>
-                        <summary>Mentions légales</summary>
-                        <p>Éditeur du site, contact et hébergeur à renseigner.</p>
-                    </details>
-
-                    <details>
-                        <summary>Crédits photographiques</summary>
-                        <p>
-                            Les légendes de <Link to="/">l’exposition</Link> indiquent
-                            l’auteur, la source et la licence de chaque photographie.
-                        </p>
-                    </details>
-                </div>
+                <details className="site-footer-sources">
+                    <summary>Sources et licences des images</summary>
+                    <p>
+                        Les photographies des expositions proviennent de Wikimedia Commons.
+                        Leurs auteurs, sources et licences figurent en fin d’exposition.
+                    </p>
+                </details>
             </footer>
         </div>
     );
