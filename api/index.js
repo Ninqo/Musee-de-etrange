@@ -180,6 +180,36 @@ app.post('/api/boosters/open', async (req, res, next) => {
   }
 });
 
+app.post('/api/porte-cyber/verifier', async (req, res) => {
+    const { code } = req.body;
+    const expectedCode = process.env.SECRECT_FLAG;
+
+    if (!code || typeof code !== "string") {
+        return res.status(400).json({
+            success: false,
+            message: "Veuillez entrer un code"
+        });
+    }
+
+    // Eviter les failles temporelles
+    const inputBuffer = Buffer.from(code.trim());
+    const expectedBuffer = Buffer.from(expectedCode);
+
+    const isMatch = inputBuffer.length === expectedBuffer.length && crypto.timingSageEqual(inputBuffer, expectedBuffer);
+
+    if (isMatch) {
+        return res.status(200).json({
+            success: true,
+            message: "Code validé ! Accès autorisé."
+        });
+    }
+
+    return res.status(401).json({
+        success: false,
+        message: "Code incorrect."
+    });
+});
+
 app.use((err, _req, res, _next) => {
   const status = err.status || 500;
   res.status(status).json({
